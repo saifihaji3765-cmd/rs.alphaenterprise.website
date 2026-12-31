@@ -4,12 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # PUBLIC_API_URL must be the real public API origin that allows the Netlify site's origin
-  # (or a stable same-origin API proxy). The value below is the temporary tunnel used for this
-  # proof attempt; replace it with the permanent public API origin before a real Netlify deploy.
-  PUBLIC_API_URL = "https://2f1573d36c6424.app.lhr.life"
-  # Set PUBLIC_SITE_URL to the live Netlify site origin after deployment (for robots.txt/sitemap.xml).
-  # PUBLIC_SITE_URL = "https://<your-site>.netlify.app"
+  # Live public API origin (HTTPS CORS proxy in front of the running RS ALPHA ENTERPRISE API).
+  PUBLIC_API_URL = "https://format-workflow-climb-centres.trycloudflare.com"
+  # Live Netlify site origin (used for robots.txt and sitemap.xml).
+  PUBLIC_SITE_URL = "https://rs-alphaenterprise-website.netlify.app"
 
 [[headers]]
   for = "/*"

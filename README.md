@@ -24,7 +24,7 @@ node scripts/build-public-site.mjs
 
 ## Deployment notes
 
-Configure `PUBLIC_API_URL` (and `PUBLIC_SITE_URL` once known) in Netlify environment variables or `netlify.toml` before a production deploy. The current `netlify.toml` value is a temporary preview origin and must be replaced with the permanent public API origin.
+`netlify.toml` is configured with the live `PUBLIC_API_URL` and `PUBLIC_SITE_URL` for the Netlify site `rs-alphaenterprise-website`. Update these values if the API origin or site domain changes before rebuilding.
 
 ## Security
 
