@@ -1,0 +1,17 @@
+# Local dependencies and generated build output
+node_modules/
+apps/public-site/dist/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data, logs and OS files
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store

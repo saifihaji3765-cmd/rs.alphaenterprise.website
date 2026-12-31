@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /site
+Allow: /rs-alpha-enterprise
+Allow: /contact
+Allow: /client-conversation
+Allow: /privacy
+Allow: /client-conversation/assets/
+Disallow: /api/
+Disallow: /client-requirements
+
+# Sitemap (uses the configured public site URL when PUBLIC_SITE_URL is set)
+Sitemap: __PUBLIC_SITE_URL__/sitemap.xml

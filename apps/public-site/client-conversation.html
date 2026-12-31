@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apna Project Batayein | RS ALPHA ENTERPRISE</title>
+  <meta name="description" content="Tell RS ALPHA ENTERPRISE what you need in English, Hindi, Hinglish or Urdu. Confirm your requirements and receive a transparent draft quotation for CEO review.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" type="image/svg+xml" href="/client-conversation/assets/favicon.svg">
+  <link rel="stylesheet" href="/client-conversation/assets/conversation.css">
+</head>
+<body class="conversation-page">
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="/site" aria-label="RS ALPHA ENTERPRISE home">
+        <span class="brand-mark" aria-hidden="true">RS</span>
+        <span class="brand-copy"><strong>RS ALPHA</strong><span>ENTERPRISE</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="primaryNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primaryNav" aria-label="Primary">
+        <a href="/site">Home</a>
+        <a href="/site#services">Services</a>
+        <a href="/site#work">Work</a>
+        <a href="/site#pricing">Pricing</a>
+        <a href="/contact" data-contact-link>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap conversation-shell">
+    <section id="resumePanel" class="panel resume-panel" hidden>
+      <h2>Resume your conversation</h2>
+      <p>If you saved your conversation link, open it below. Links stay on this device unless you share them.</p>
+      <form id="resumeForm" class="resume-form">
+        <label for="resumeLink">Conversation link</label>
+        <input id="resumeLink" name="resumeLink" type="url" placeholder="Paste your saved conversation link" autocomplete="off">
+        <button class="btn secondary" type="submit">Resume conversation</button>
+      </form>
+      <p id="resumeError" class="form-error" role="alert"></p>
+    </section>
+
+    <section id="introPanel" class="panel intro-panel">
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">RS ALPHA ENTERPRISE · Project conversation</p>
+          <h1>Apna project batayein. We will shape the scope together.</h1>
+          <p class="lead">Share your idea in your language. We will understand your requirement one question at a time, summarize it for your confirmation, and prepare a transparent draft quotation for CEO review. Nothing is purchased, sent, paid or deployed automatically.</p>
+          <div class="trust-row" aria-label="Safety commitments">
+            <span>No automatic purchase</span>
+            <span>No real payment link</span>
+            <span>No external messages or calls</span>
+            <span>No deployment</span>
+          </div>
+        </div>
+        <div class="intro-side">
+          <div class="intro-badge" aria-hidden="true">3D · Web · AI</div>
+          <h2>From one message to a CEO-reviewed proposal.</h2>
+          <p class="small">Your conversation is saved with a private reference link. Use it to resume later on this device.</p>
+        </div>
+      </div>
+
+      <form id="languageForm" class="language-form">
+        <div class="requirement-block">
+          <label for="initialRequirement">Apna kaam / project requirement likhein <span class="optional">(optional)</span></label>
+          <textarea id="initialRequirement" name="requirement" rows="4" maxlength="2000" placeholder="Example: I need a premium business website with 3D design, 5 pages, WhatsApp enquiries and Razorpay payment integration. Budget and timeline: ..."></textarea>
+          <p class="small">You can also start with just a language and answer our questions one by one.</p>
+        </div>
+        <fieldset>
+          <legend>Choose your language before we start</legend>
+          <div class="language-grid" role="radiogroup" aria-label="Language">
+            <label class="language-option"><input type="radio" name="language" value="en" checked><span><strong>English</strong><small>English</small></span></label>
+            <label class="language-option"><input type="radio" name="language" value="hi"><span><strong>हिंदी</strong><small>Hindi</small></span></label>
+            <label class="language-option"><input type="radio" name="language" value="hinglish"><span><strong>Hinglish</strong><small>Hindi in Roman script</small></span></label>
+            <label class="language-option"><input type="radio" name="language" value="ur"><span><strong>اردو</strong><small>Urdu</small></span></label>
+          </div>
+        </fieldset>
+        <button id="startBtn" class="btn primary btn-lg" type="submit">Start conversation <span class="arrow" aria-hidden="true">→</span></button>
+        <p id="startError" class="form-error" role="alert"></p>
+      </form>
+
+      <div id="engineNotice" class="notice" hidden></div>
+      <p class="small">By starting, you agree that your project statements are stored to prepare your requirement summary. Please do not share passwords, API keys, card numbers or other credentials.</p>
+    </section>
+
+    <section id="chatPanel" class="panel chat-panel" hidden>
+      <div class="chat-top">
+        <div>
+          <p class="eyebrow">Project requirement conversation</p>
+          <h2 id="chatTitle">RS ALPHA ENTERPRISE</h2>
+          <p class="chat-meta"><span id="referenceLabel"></span> · <span id="languageLabel"></span></p>
+        </div>
+        <div class="chat-actions">
+          <label class="sr-only" for="languageSwitch">Conversation language</label>
+          <select id="languageSwitch" aria-label="Change conversation language">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="hinglish">Hinglish</option>
+            <option value="ur">اردو</option>
+          </select>
+          <button id="newChatBtn" class="btn secondary small-btn" type="button">New conversation</button>
+        </div>
+      </div>
+
+      <div id="engineBadge" class="engine-badge" role="status"></div>
+      <div id="chatLog" class="chat-log" role="log" aria-live="polite" aria-relevant="additions text"></div>
+      <div id="typingIndicator" class="typing-indicator" hidden aria-live="polite"><span></span><span></span><span></span> Thinking…</div>
+      <div id="chatError" class="chat-error" role="alert" hidden></div>
+
+      <form id="messageForm" class="message-form">
+        <label class="sr-only" for="messageInput">Your message</label>
+        <textarea id="messageInput" rows="2" maxlength="4000" placeholder="Type your answer…" required></textarea>
+        <button id="sendBtn" class="btn primary" type="submit">Send</button>
+      </form>
+      <div class="chat-footer">
+        <button id="resumeInfoBtn" class="link-btn" type="button">Save / copy conversation link</button>
+        <span id="savedNote" class="small" role="status"></span>
+      </div>
+    </section>
+
+    <section id="reportPanel" class="panel report-panel" hidden>
+      <div class="report-head">
+        <div>
+          <p class="eyebrow">Confirmed requirement report &amp; draft quotation</p>
+          <h2>Your project summary</h2>
+        </div>
+        <button id="copyReportBtn" class="btn secondary small-btn" type="button">Copy summary</button>
+      </div>
+      <div id="reportContent" class="report-content"></div>
+
+      <div id="quotationBox" class="quote-box" hidden></div>
+
+      <div id="approvalBox" class="approval-box" hidden>
+        <h3>Do you accept this transparent draft quotation?</h3>
+        <p>Accepting only records your decision. It does not start work, collect money, purchase anything, send messages or deploy anything.</p>
+        <div class="approval-actions">
+          <button id="acceptQuoteBtn" class="btn primary" type="button">I accept the quotation</button>
+          <button id="declineQuoteBtn" class="btn secondary" type="button">I do not accept</button>
+        </div>
+      </div>
+
+      <div id="paymentBox" class="payment-box" hidden></div>
+      <p id="reportError" class="chat-error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+        <p>© <span id="year">2026</span> RS ALPHA ENTERPRISE · Client conversation platform</p>
+        <p>No external email, WhatsApp, calling, deployment or payment collection is performed by this page.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/client-conversation/assets/config.js"></script>
+  <script src="/client-conversation/assets/site.js"></script>
+  <script src="/client-conversation/assets/premium.js"></script>
+  <script src="/client-conversation/assets/conversation.js"></script>
+</body>
+</html>
